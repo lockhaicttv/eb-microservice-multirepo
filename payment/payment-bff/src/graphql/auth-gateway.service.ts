@@ -1,7 +1,7 @@
 import { Inject, Injectable, OnModuleInit } from '@nestjs/common';
 import { ClientGrpc } from '@nestjs/microservices';
 import { firstValueFrom } from 'rxjs';
-import { AUTH_SERVICE_NAME, AuthServiceClient, User } from '@demo/contracts';
+import { AUTH_SERVICE_NAME, AuthServiceClient, User } from 'eb-protobuf';
 
 @Injectable()
 export class AuthGatewayService implements OnModuleInit {

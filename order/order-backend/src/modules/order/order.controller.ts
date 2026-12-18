@@ -8,7 +8,7 @@ import {
   GetOrderResponse,
   ListOrdersRequest,
   ListOrdersResponse,
-} from '@demo/contracts';
+} from 'eb-protobuf';
 import { status as grpcStatus } from '@grpc/grpc-js';
 import { OrderService } from './order.service';
 

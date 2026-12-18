@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package notification.v1;
+
+message Notification {
+  string id = 1;
+  string userId = 2;
+  string type = 3;
+  string message = 4;
+  string createdAt = 5;
+}
+
+message ListNotificationsRequest {
+  string userId = 1;
+}
+
+message ListNotificationsResponse {
+  repeated Notification notifications = 1;
+}
+
+service NotificationService {
+  rpc ListNotifications (ListNotificationsRequest) returns (ListNotificationsResponse);
+}

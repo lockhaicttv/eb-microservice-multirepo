@@ -3,7 +3,7 @@ import { PaymentEntity, PaymentStatus } from '../entities/payment.entity';
 /**
  * Payment domain model.
  *
- * Mirrors the shared `@demo/contracts` `Payment` shape so it can be sent over
+ * Mirrors the shared `eb-protobuf` `Payment` shape so it can be sent over
  * gRPC directly, while keeping the persistence entity out of the service layer.
  */
 export class Payment {

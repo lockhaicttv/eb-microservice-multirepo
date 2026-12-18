@@ -11,7 +11,7 @@ import {
   OrderStatusUpdatedEvent,
   PaymentDecisionEvent,
   TOPICS,
-} from '@demo/contracts';
+} from 'eb-protobuf';
 import { KAFKA, KAFKA_PRODUCER } from '../../kafka/kafka-core.module';
 import { createConsumer } from '../../kafka/kafka.utils';
 import { OrkesService } from '../orkes/orkes.service';

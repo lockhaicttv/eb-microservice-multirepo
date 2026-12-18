@@ -4,7 +4,7 @@ import {
   PAYMENT_SERVICE_NAME,
   ListPaymentsRequest,
   ListPaymentsResponse,
-} from '@demo/contracts';
+} from 'eb-protobuf';
 import { PaymentService } from './payment.service';
 
 @Controller()

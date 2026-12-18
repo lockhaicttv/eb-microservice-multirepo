@@ -1,5 +1,5 @@
 import { Args, Context, Mutation, Query, Resolver } from '@nestjs/graphql';
-import { USER_ROLES } from '@demo/contracts';
+import { USER_ROLES } from 'eb-protobuf';
 import { AuthContext, ForbiddenError, RequestContext, extractToken } from './auth-context';
 import { CatalogGatewayService } from './catalog-gateway.service';
 import { CreateEventInput, EventModel } from './models';

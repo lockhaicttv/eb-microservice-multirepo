@@ -1,6 +1,6 @@
 import { Inject, Injectable, OnModuleInit, Logger } from '@nestjs/common';
 import { EachMessagePayload, Kafka, Producer } from 'kafkajs';
-import { NotificationCreatedEvent, PaymentDecisionEvent, TOPICS } from '@demo/contracts';
+import { NotificationCreatedEvent, PaymentDecisionEvent, TOPICS } from 'eb-protobuf';
 import { KAFKA, KAFKA_PRODUCER } from '../../kafka/kafka-core.module';
 import { createConsumer } from '../../kafka/kafka.utils';
 import { v7 as uuidv7 } from 'uuid';

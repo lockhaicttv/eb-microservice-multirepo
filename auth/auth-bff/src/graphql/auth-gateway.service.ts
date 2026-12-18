@@ -8,7 +8,7 @@ import {
   User,
   UserRole,
   isRole,
-} from '@demo/contracts';
+} from 'eb-protobuf';
 
 @Injectable()
 export class AuthGatewayService implements OnModuleInit {

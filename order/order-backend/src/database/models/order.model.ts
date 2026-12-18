@@ -1,11 +1,11 @@
-import { OrderLine } from '@demo/contracts';
+import { OrderLine } from 'eb-protobuf';
 import { OrderEntity, OrderStatus } from '../entities/order.entity';
 
 /**
  * Order domain model.
  *
  * This is the type the application layer (repository, service, controller) works
- * with. It mirrors the shared `@demo/contracts` `Order` shape so it can be sent
+ * with. It mirrors the shared `eb-protobuf` `Order` shape so it can be sent
  * over gRPC directly, while keeping the persistence entity — and its column-level
  * details — out of the service layer.
  *

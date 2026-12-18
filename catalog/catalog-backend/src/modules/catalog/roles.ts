@@ -1,4 +1,4 @@
-import { USER_ROLES, UserRole, isRole } from '@demo/contracts';
+import { USER_ROLES, UserRole, isRole } from 'eb-protobuf';
 
 /**
  * The subset of the capability model that catalog-backend enforces.

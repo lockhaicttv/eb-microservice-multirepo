@@ -2,15 +2,15 @@ import { NestFactory } from '@nestjs/core';
 import { Transport, MicroserviceOptions } from '@nestjs/microservices';
 import { Logger } from '@nestjs/common';
 import { AppModule } from './app.module';
-import { demoProtoPath, PACKAGE_NAME } from '@demo/contracts';
+import { notificationProtoPath, NOTIFICATION_PACKAGE_NAME } from 'eb-protobuf';
 
 async function bootstrap() {
   const url = process.env.GRPC_URL ?? '0.0.0.0:5105';
   const app = await NestFactory.createMicroservice<MicroserviceOptions>(AppModule, {
     transport: Transport.GRPC,
     options: {
-      package: PACKAGE_NAME,
-      protoPath: demoProtoPath(),
+      package: NOTIFICATION_PACKAGE_NAME,
+      protoPath: notificationProtoPath(),
       url,
       loader: {
         keepCase: false,

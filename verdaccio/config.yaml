@@ -9,6 +9,10 @@ uplinks:
     url: https://registry.npmjs.org/
 
 packages:
+  'eb-protobuf':
+    access: $all
+    publish: $all
+    unpublish: $all
   '@demo/*':
     access: $all
     publish: $all

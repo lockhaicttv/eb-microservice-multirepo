@@ -2,14 +2,47 @@ import { join } from 'path';
 import { Observable } from 'rxjs';
 
 // ------------------------------------------------------------------
-// gRPC contract (single shared proto, one package: "demo")
+// gRPC contract.
+//
+// Layout: proto/v1/{service}/{entity}.proto — one proto package per service
+// ("auth.v1", "catalog.v1", ...), one file per entity. If a service ever has
+// entities shared between several of its entity files, those shared messages
+// go into proto/v1/{service}/base.proto.
 // ------------------------------------------------------------------
 
-export const PACKAGE_NAME = 'demo';
-export const PROTO_FILE = 'demo.proto';
+const PROTO_V1_ROOT = ['proto', 'v1'];
 
-export function demoProtoPath(): string {
-  return join(__dirname, 'proto', PROTO_FILE);
+function protoFile(service: string, entity: string): string {
+  return join(__dirname, ...PROTO_V1_ROOT, service, `${entity}.proto`);
+}
+
+export const AUTH_PACKAGE_NAME = 'auth.v1';
+export const CATALOG_PACKAGE_NAME = 'catalog.v1';
+export const ORDER_PACKAGE_NAME = 'order.v1';
+export const PAYMENT_PACKAGE_NAME = 'payment.v1';
+export const NOTIFICATION_PACKAGE_NAME = 'notification.v1';
+
+// Proto paths per service. Returned as arrays so adding an entity file (or a
+// base.proto) later does not change the consumer-facing signature: NestJS
+// GrpcOptions.protoPath accepts string[].
+export function authProtoPath(): string[] {
+  return [protoFile('auth', 'user')];
+}
+
+export function catalogProtoPath(): string[] {
+  return [protoFile('catalog', 'product')];
+}
+
+export function orderProtoPath(): string[] {
+  return [protoFile('order', 'order')];
+}
+
+export function paymentProtoPath(): string[] {
+  return [protoFile('payment', 'payment')];
+}
+
+export function notificationProtoPath(): string[] {
+  return [protoFile('notification', 'notification')];
 }
 
 // Service names — used both as @nestjs/microservices DI tokens and as the

@@ -1,5 +1,5 @@
 import * as bcrypt from 'bcryptjs';
-import { USER_ROLES, UserRole } from '@demo/contracts';
+import { USER_ROLES, UserRole } from 'eb-protobuf';
 import { AppDataSource } from './data-source';
 import { UserEntity } from './entities/user.entity';
 

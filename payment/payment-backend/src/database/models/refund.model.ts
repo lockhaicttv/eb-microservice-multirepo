@@ -3,7 +3,7 @@ import { RefundEntity, RefundStatus } from '../entities/refund.entity';
 /**
  * Refund domain model.
  *
- * There is no `@demo/contracts` Refund message yet (the refund surface is still
+ * There is no `eb-protobuf` Refund message yet (the refund surface is still
  * being built in the Orkes `refund_flow`), so this mirrors the entity shape
  * minus the DB-managed `updatedAt`.
  */

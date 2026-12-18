@@ -6,7 +6,7 @@ import {
   OrderStatusUpdatedEvent,
   PaymentDecisionEvent,
   Notification,
-} from '@demo/contracts';
+} from 'eb-protobuf';
 import { createWorkflowApi } from './api/axios';
 import callApi from './api/apiCaller';
 import { ORKES_DEFAULT_BASE_URL, ORKES_ENDPOINT } from './api/api-endpoints.constants';

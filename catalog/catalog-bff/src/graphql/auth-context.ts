@@ -1,4 +1,4 @@
-import { USER_ROLES, User, UserRole, isRole } from '@demo/contracts';
+import { USER_ROLES, User, UserRole, isRole } from 'eb-protobuf';
 
 export interface RequestContext {
   req: { headers: Record<string, string | string[] | undefined> };

@@ -1,5 +1,5 @@
 import { Args, Context, Mutation, Query, Resolver } from '@nestjs/graphql';
-import { USER_ROLES } from '@demo/contracts';
+import { USER_ROLES } from 'eb-protobuf';
 import { AuthGatewayService } from './auth-gateway.service';
 import { AuthContext, RequestContext, extractToken } from './auth-context';
 import { AuthPayload, UserModel, UserRoleEnum } from './models';

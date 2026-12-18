@@ -1,12 +1,12 @@
 import { Column, CreateDateColumn, Entity, Index, PrimaryGeneratedColumn } from 'typeorm';
-import { USER_ROLES, UserRole } from '@demo/contracts';
+import { USER_ROLES, UserRole } from 'eb-protobuf';
 
 /**
  * Auth-owned table. The `auth` database belongs to this service alone — no other
  * backend reads or writes it; everyone else resolves identity over gRPC.
  *
  * `passwordHash` is bcrypt, never the plaintext. It is deliberately NOT part of
- * the shared `@demo/contracts` User message: that contract carries id/email/name
+ * the shared `eb-protobuf` User message: that contract carries id/email/name
  * only, so the hash cannot leak across the gRPC wire.
  */
 @Entity({ name: 'users' })

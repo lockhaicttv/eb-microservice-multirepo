@@ -1,4 +1,4 @@
-import { USER_ROLES, UserRole, isRole } from '@demo/contracts';
+import { USER_ROLES, UserRole, isRole } from 'eb-protobuf';
 
 /**
  * Role hierarchy, expressed as capabilities rather than as "higher roles include

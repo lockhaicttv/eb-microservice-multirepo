@@ -1,5 +1,5 @@
 import { Field, ObjectType, registerEnumType } from '@nestjs/graphql';
-import { UserRole } from '@demo/contracts';
+import { UserRole } from 'eb-protobuf';
 
 /**
  * Mirrors the contract's string role as a GraphQL enum, so the frontend gets a

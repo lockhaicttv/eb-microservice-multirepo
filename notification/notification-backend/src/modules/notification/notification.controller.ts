@@ -1,6 +1,6 @@
 import { Controller } from '@nestjs/common';
 import { GrpcMethod } from '@nestjs/microservices';
-import { NOTIFICATION_SERVICE_NAME, ListNotificationsRequest, ListNotificationsResponse } from '@demo/contracts';
+import { NOTIFICATION_SERVICE_NAME, ListNotificationsRequest, ListNotificationsResponse } from 'eb-protobuf';
 import { NotificationService } from './notification.service';
 
 @Controller()

@@ -33,9 +33,10 @@ auth/            catalog/         order/           payment/         notification
 Services exchange information in three complementary ways — all defined by the
 shared contract first, then implemented independently per team:
 
-### 1. Contract as the seam (`@demo/contracts`)
+### 1. Contract as the seam (`eb-protobuf`)
 
-A single package (`contracts/`) centralizes the **`.proto`** gRPC definitions,
+A single package (`eb-protobuf/`) centralizes the **`.proto`** gRPC definitions
+(one proto package per service under `proto/v1/{service}/{entity}.proto`),
 **typed gRPC clients**, and **Kafka topic constants**. It is published to a
 **local Verdaccio registry**. Every service depends only on this package — never
 on another team's code — so any team can evolve their service independently as
@@ -46,7 +47,7 @@ long as the contract stays compatible.
 - **Frontend → BFF:** browser (Next.js) talks GraphQL over HTTP, with the JWT
   passed in the `Authorization` header (CORS pre-configured for `localhost:3000`).
 - **BFF → own backend:** each BFF calls its own gRPC backend using the typed
-  client from `@demo/contracts`.
+  client from `eb-protobuf`.
 - **Backend → backend:** a realistic seam keeps a classic *request/reply* style in
   front of the async Kafka choreography — e.g. `order-backend` calls
   `catalog-backend` (`GetProduct`) to resolve ticket prices and event names when
@@ -102,12 +103,12 @@ To force the DECLINED path, buy event `e-5` (VIP Backstage Pass, 12000 > 10000 l
 |---|---|
 | Backends (gRPC) | Node.js, TypeScript, **NestJS 10**, `@nestjs/microservices` + `@grpc/grpc-js` / `proto-loader` |
 | BFFs (GraphQL) | NestJS 10, **Apollo Server** (`@nestjs/apollo`, `@nestjs/graphql`), `graphql-ws`, `graphql-subscriptions` |
-| Contract | Protobuf — one `demo.proto`, typed clients & Kafka topics in `@demo/contracts` |
+| Contract | Protobuf — per-service protos under `proto/v1/{service}/{entity}.proto`, typed clients & Kafka topics in `eb-protobuf` |
 | Events | **Apache Kafka** (`kafkajs`) + Kafka UI |
 | Auth | **JWT** (`@nestjs/jwt`) issued by `auth-backend`; roles resolved from Postgres on every validation |
 | Persistence | **PostgreSQL** + **TypeORM** — one database per domain, migrations only |
 | Workflow | **Orkes / Conductor** workflow engine |
-| Registry | **Verdaccio** — local private npm registry for `@demo/contracts` |
+| Registry | **Verdaccio** — local private npm registry for `eb-protobuf` |
 | Frontend | **Next.js 16** (Turbopack), React 19, **TanStack Query**, `graphql-request`, `graphql-ws`, **Zustand**, Tailwind CSS 4 |
 | Infra | Docker Compose (Kafka, Kafka UI, Verdaccio, Conductor) |
 
@@ -115,7 +116,7 @@ To force the DECLINED path, buy event `e-5` (VIP Backstage Pass, 12000 > 10000 l
 
 | Repo/dir | Scope | Port |
 |---|---|---|
-| `contracts/` | `@demo/contracts` — one `demo.proto`, typed gRPC clients, Kafka topic constants. Published to a local Verdaccio registry. | npm `http://localhost:4873` |
+| `eb-protobuf/` | `eb-protobuf` — protos per service (`proto/v1/{service}/{entity}.proto`), typed gRPC clients, Kafka topic constants. Published to a local Verdaccio registry. | npm `http://localhost:4873` |
 | `auth/auth-backend/` | gRPC service — register/login/validate-token (JWT), user roles, admin user management. Owns the `auth` database. | gRPC `:5101` |
 | `auth/auth-bff/` | GraphQL facade for auth, incl. role-aware `me`, admin `users` / `setUserRole`. | HTTP/WS `:4101/demo/auth/graphql` |
 | `catalog/catalog-backend/` | gRPC service — event catalog (seeded demo events). | gRPC `:5102` |
@@ -150,13 +151,14 @@ docker compose up -d
 ### 2. Publish the contract (once, when the contract changes)
 
 ```bash
-cd contracts
+cd eb-protobuf
 npm install
 npm run build
 npm publish
 ```
 
-Every service repo carries an `.npmrc` pointing `@demo:*` at `http://localhost:4873`,
+Every service repo carries an `.npmrc` pointing npm at `http://localhost:4873`
+(Verdaccio proxies npmjs for everything else),
 so version bumps flow down on the next `npm install`.
 
 ### 3. Start the backends
@@ -224,8 +226,8 @@ Open `http://localhost:3000`.
   Postgres, so accounts survive a restart.
 - The BFFs are thin: auth checks, field mapping, and the event bridge. Business
   rules (payment limits, order lifecycle) live in the backends, EQM-style.
-- The gRPC wire keeps the `products` vocabulary (contract-first, `@demo/contracts`
-  v0.4.1); the event/ticket domain is exposed at the BFF GraphQL layer.
+- The gRPC wire keeps the `products` vocabulary (contract-first, `eb-protobuf`);
+  the event/ticket domain is exposed at the BFF GraphQL layer.
 
 ## Roles
 

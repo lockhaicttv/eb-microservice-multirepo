@@ -1,7 +1,7 @@
 import { Inject, Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { Producer } from 'kafkajs';
 import { v7 as uuidv7 } from 'uuid';
-import { NotificationCreatedEvent, TOPICS } from '@demo/contracts';
+import { NotificationCreatedEvent, TOPICS } from 'eb-protobuf';
 import { KAFKA_PRODUCER } from '../../../../kafka/kafka-core.module';
 import { NotificationEntity } from '../../../../database/entities/notification.entity';
 import { Notification } from '../../../../database/models/notification.model';

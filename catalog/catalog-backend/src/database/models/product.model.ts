@@ -3,7 +3,7 @@ import { ProductEntity } from '../entities/product.entity';
 /**
  * Product (event listing) domain model.
  *
- * Mirrors the shared `@demo/contracts` `Product` shape so it can be sent over
+ * Mirrors the shared `eb-protobuf` `Product` shape so it can be sent over
  * gRPC directly, while keeping the persistence entity out of the service layer.
  * `ownerUserId` is `''` on the wire for platform-curated listings, and
  * `startsAt` is `''` when the event's start time is unknown.

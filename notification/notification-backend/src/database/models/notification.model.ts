@@ -3,7 +3,7 @@ import { NotificationEntity, NotificationType } from '../entities/notification.e
 /**
  * Notification domain model.
  *
- * Mirrors the shared `@demo/contracts` `Notification` shape so it can be sent
+ * Mirrors the shared `eb-protobuf` `Notification` shape so it can be sent
  * over gRPC directly, while keeping the persistence entity out of the service
  * layer.
  */

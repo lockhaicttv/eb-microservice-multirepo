@@ -5,7 +5,7 @@ import { NotificationGatewayService } from './notification-gateway.service';
 import { AuthGatewayService } from './auth-gateway.service';
 import { PUB_SUB } from '../kafka/kafka-bridge.module';
 import { NotificationModel } from './models';
-import { NotificationCreatedEvent, TOPICS } from '@demo/contracts';
+import { NotificationCreatedEvent, TOPICS } from 'eb-protobuf';
 
 interface RequestContext {
   req: { headers: Record<string, string | string[] | undefined> };

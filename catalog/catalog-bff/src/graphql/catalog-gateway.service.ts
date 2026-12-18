@@ -10,7 +10,7 @@ import {
   USER_ROLES,
   User,
   isRole,
-} from '@demo/contracts';
+} from 'eb-protobuf';
 import { AUTH_GRPC_CLIENT, CATALOG_GRPC_CLIENT } from '../clients/grpc-client.tokens';
 
 export type EventDto = {

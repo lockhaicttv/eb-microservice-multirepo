@@ -1,10 +1,10 @@
-import { USER_ROLES, UserRole, isRole } from '@demo/contracts';
+import { USER_ROLES, UserRole, isRole } from 'eb-protobuf';
 import { UserEntity } from '../entities/user.entity';
 
 /**
  * User domain model.
  *
- * Mirrors the shared `@demo/contracts` `User` shape and is the projection the
+ * Mirrors the shared `eb-protobuf` `User` shape and is the projection the
  * auth service returns: the entity's `passwordHash` must never cross the gRPC
  * boundary, so it is simply absent here.
  *

@@ -2,7 +2,7 @@ import { Global, Injectable, Logger, Module, OnModuleInit } from '@nestjs/common
 import { Kafka, Consumer } from 'kafkajs';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { PubSub } from 'graphql-subscriptions';
-import { TOPICS } from '@demo/contracts';
+import { TOPICS } from 'eb-protobuf';
 
 export const PUB_SUB = 'PUB_SUB';
 

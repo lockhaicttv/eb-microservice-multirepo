@@ -1,7 +1,7 @@
 import { Inject, Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { AxiosInstance, Method } from 'axios';
-import { Order, OrderStatusUpdatedEvent, PaymentDecisionEvent, Notification } from '@demo/contracts';
+import { Order, OrderStatusUpdatedEvent, PaymentDecisionEvent, Notification } from 'eb-protobuf';
 import { createWorkflowApi } from './api/axios';
 import callApi from './api/apiCaller';
 import { ORKES_DEFAULT_BASE_URL, ORKES_ENDPOINT } from './api/api-endpoints.constants';

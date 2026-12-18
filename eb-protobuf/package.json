@@ -1,7 +1,7 @@
 {
-  "name": "@demo/contracts",
-  "version": "0.6.0",
-  "description": "Shared protobuf contracts for the multi-repo microservice demo (gRPC services + Kafka event topics)",
+  "name": "eb-protobuf",
+  "version": "0.7.0",
+  "description": "Shared protobuf contracts for the multi-repo microservice demo (gRPC services + Kafka event topics). Protos live under proto/v1/{service}/{entity}.proto",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [

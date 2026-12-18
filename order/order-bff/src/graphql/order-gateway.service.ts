@@ -1,7 +1,7 @@
 import { Inject, Injectable, OnModuleInit } from '@nestjs/common';
 import { ClientGrpc } from '@nestjs/microservices';
 import { firstValueFrom } from 'rxjs';
-import { ORDER_SERVICE_NAME, Order, OrderServiceClient } from '@demo/contracts';
+import { ORDER_SERVICE_NAME, Order, OrderServiceClient } from 'eb-protobuf';
 import { OrderModel } from './models';
 
 export interface TicketLineInput {

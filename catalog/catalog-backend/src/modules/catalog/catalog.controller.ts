@@ -11,7 +11,7 @@ import {
   ListOwnerProductsResponse,
   ListProductsRequest,
   ListProductsResponse,
-} from '@demo/contracts';
+} from 'eb-protobuf';
 import { CatalogAuthService } from './catalog-auth.service';
 import { ProductRepository } from './product.repository';
 import { Product } from '../../database/models/product.model';

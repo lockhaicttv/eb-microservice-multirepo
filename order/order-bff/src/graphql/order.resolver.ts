@@ -5,7 +5,7 @@ import { OrderGatewayService } from './order-gateway.service';
 import { AuthGatewayService } from './auth-gateway.service';
 import { PUB_SUB } from '../kafka/kafka-bridge.module';
 import { OrderModel, OrderStatusUpdateModel, OrderTicketInput } from './models';
-import { OrderStatusUpdatedEvent, TOPICS } from '@demo/contracts';
+import { OrderStatusUpdatedEvent, TOPICS } from 'eb-protobuf';
 
 interface RequestContext {
   req: { headers: Record<string, string | string[] | undefined> };

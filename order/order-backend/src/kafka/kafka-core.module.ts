@@ -1,7 +1,7 @@
 import { Global, Inject, Module, OnModuleInit } from '@nestjs/common';
 import { Kafka, Producer } from 'kafkajs';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { TOPICS } from '@demo/contracts';
+import { TOPICS } from 'eb-protobuf';
 
 export const KAFKA = Symbol('KAFKA');
 export const KAFKA_PRODUCER = Symbol('KAFKA_PRODUCER');

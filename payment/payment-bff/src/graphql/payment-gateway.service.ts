@@ -1,7 +1,7 @@
 import { Inject, Injectable, OnModuleInit } from '@nestjs/common';
 import { ClientGrpc } from '@nestjs/microservices';
 import { firstValueFrom } from 'rxjs';
-import { PAYMENT_SERVICE_NAME, PaymentServiceClient } from '@demo/contracts';
+import { PAYMENT_SERVICE_NAME, PaymentServiceClient } from 'eb-protobuf';
 
 @Injectable()
 export class PaymentGatewayService implements OnModuleInit {

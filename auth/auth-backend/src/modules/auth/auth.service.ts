@@ -3,7 +3,7 @@ import { JwtService } from '@nestjs/jwt';
 import { InjectRepository } from '@nestjs/typeorm';
 import { QueryFailedError, Repository } from 'typeorm';
 import * as bcrypt from 'bcryptjs';
-import { USER_ROLES, UserRole, ValidateTokenResponse, isRole } from '@demo/contracts';
+import { USER_ROLES, UserRole, ValidateTokenResponse, isRole } from 'eb-protobuf';
 import { UserEntity } from '../../database/entities/user.entity';
 import { User } from '../../database/models/user.model';
 import { ASSIGNABLE_ROLES, capabilitiesFor } from './roles';

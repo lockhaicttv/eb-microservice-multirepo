@@ -1,7 +1,7 @@
 import { Inject, Injectable, OnModuleInit } from '@nestjs/common';
 import { ClientGrpc } from '@nestjs/microservices';
 import { firstValueFrom } from 'rxjs';
-import { CATALOG_SERVICE_NAME, CatalogServiceClient } from '@demo/contracts';
+import { CATALOG_SERVICE_NAME, CatalogServiceClient } from 'eb-protobuf';
 import { OrderEntity } from '../../../../database/entities/order.entity';
 import { OrderRepository } from '../../../order/order.repository';
 import { TaskRunnerService } from '../../worker/task-runner.service';

@@ -12,7 +12,7 @@ import {
   SetUserRoleResponse,
   ValidateTokenRequest,
   ValidateTokenResponse,
-} from '@demo/contracts';
+} from 'eb-protobuf';
 import { status as grpcStatus } from '@grpc/grpc-js';
 import { AuthError, AuthErrorCode, AuthService } from './auth.service';
 

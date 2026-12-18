@@ -1,7 +1,7 @@
 import { Inject, Injectable, OnModuleInit } from '@nestjs/common';
 import { ClientGrpc } from '@nestjs/microservices';
 import { firstValueFrom } from 'rxjs';
-import { NOTIFICATION_SERVICE_NAME, NotificationServiceClient } from '@demo/contracts';
+import { NOTIFICATION_SERVICE_NAME, NotificationServiceClient } from 'eb-protobuf';
 
 @Injectable()
 export class NotificationGatewayService implements OnModuleInit {
