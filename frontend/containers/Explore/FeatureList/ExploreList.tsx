@@ -10,83 +10,69 @@ import { getEventVisual, CATEGORIES } from '@/constants/event-visuals.constants'
 import { formatCurrency } from '@/utils/formatters'
 import useStateParams from '@/containers/Explore/hooks/useStateParams'
 
+const ALL_EVENTS = 'All events'
+
 const ExploreList = () => {
-  const [activeCategory, setActiveCategory] = useState('All Events')
+  const [activeCategory, setActiveCategory] = useState(ALL_EVENTS)
   const [search] = useStateParams('search')
 
   const { data, isLoading, isError, isRefetching } = useGetEvents(search || undefined)
 
   const filtered = useMemo(() => {
     if (!data) return []
-    if (activeCategory === 'All Events') return data
+    if (activeCategory === ALL_EVENTS) return data
     return data.filter((event) => getEventVisual(event.id).category === activeCategory)
   }, [data, activeCategory])
 
   const featured = useMemo(() => filtered[0], [filtered])
+  const featuredVisual = featured ? getEventVisual(featured.id) : undefined
+  const minPrice = data?.length ? Math.min(...data.map((e) => e.ticketPrice)) : undefined
 
   return (
-    <div className='max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 flex-1 flex flex-col lg:flex-row gap-8'>
-      <aside className='w-full lg:w-72 flex-shrink-0 flex flex-col gap-6'>
-        <div className='bg-surface-container-low border border-outline-variant/30 rounded-xl p-5 shadow-none'>
-          <div className='flex items-center justify-between pb-3 mb-4 border-b border-outline-variant/30'>
-            <div className='flex items-center gap-2'>
-              <Icon name='tune' className='text-primary' />
-              <h2 className='text-headline-sm font-display text-on-surface'>Categories</h2>
-            </div>
+    <div className='max-w-7xl mx-auto w-full px-4 sm:px-6 py-8 flex-1 flex flex-col lg:flex-row gap-8'>
+      <aside className='w-full lg:w-64 flex-shrink-0'>
+        <div className='flex items-center justify-between mb-2 px-3'>
+          <h2 className='text-label-md text-on-surface-variant'>Categories</h2>
+          {activeCategory !== ALL_EVENTS && (
             <button
-              onClick={() => setActiveCategory('All Events')}
-              className='text-body-sm text-outline hover:text-primary transition-colors'
+              onClick={() => setActiveCategory(ALL_EVENTS)}
+              className='text-label-sm text-outline hover:text-on-surface transition-colors'
             >
               Reset
             </button>
-          </div>
-          <nav className='space-y-1'>
-            {CATEGORIES.map((cat) => {
-              const isActive = activeCategory === cat.label
-              return (
-                <button
-                  key={cat.label}
-                  onClick={() => setActiveCategory(cat.label)}
-                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg transition-all ${
-                    isActive
-                      ? 'bg-surface-container-high text-primary font-semibold border-l-2 border-primary'
-                      : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'
-                  }`}
-                >
-                  <div className='flex items-center gap-2.5'>
-                    <Icon name={cat.icon} className='text-[20px]' />
-                    <span className='text-label-md'>{cat.label}</span>
-                  </div>
-                  {isActive && (
-                    <span className='px-2 py-0.5 rounded-full text-label-sm bg-primary/20 text-primary'>
-                      {filtered.length}
-                    </span>
-                  )}
-                </button>
-              )
-            })}
-          </nav>
+          )}
         </div>
-        <div className='bg-surface-container-low border border-outline-variant/30 rounded-xl p-5 space-y-3'>
-          <div className='flex items-center justify-between'>
-            <h3 className='text-headline-sm font-display text-on-surface'>Price Range</h3>
-            <span className='text-label-md text-primary'>
-              {data?.length ? `From ${formatCurrency(Math.min(...data.map((e) => e.ticketPrice)))}` : '—'}
-            </span>
-          </div>
-        </div>
-        <div className='bg-surface-container-low border border-outline-variant/30 rounded-xl p-5 space-y-3'>
-          <h3 className='text-headline-sm font-display text-on-surface'>Quick Filters</h3>
-          <div className='flex flex-wrap gap-2 pt-1'>
-            <span className='px-3 py-1.5 rounded-full text-label-sm bg-primary/15 border border-primary text-on-surface flex items-center gap-1.5'>
-              <Icon name='local_fire_department' className='text-[16px] text-primary' />
-              Selling Fast
-            </span>
-            <span className='px-3 py-1.5 rounded-full text-label-sm bg-surface-container border border-outline-variant/40 text-on-surface-variant'>
-              Live
-            </span>
-          </div>
-        </div>
+        <nav className='space-y-1'>
+          {CATEGORIES.map((cat) => {
+            const isActive = activeCategory === cat.label
+            return (
+              <button
+                key={cat.label}
+                onClick={() => setActiveCategory(cat.label)}
+                className={`w-full h-9 flex items-center justify-between px-3 rounded-lg transition-colors ${
+                  isActive
+                    ? 'bg-surface-container-high text-primary'
+                    : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'
+                }`}
+              >
+                <span className='flex items-center gap-2'>
+                  <Icon name={cat.icon} className='text-[18px]' />
+                  <span className='text-body-md font-medium'>{cat.label}</span>
+                </span>
+                {isActive && (
+                  <span className='text-label-sm font-mono tabular-nums text-on-surface-variant'>
+                    {filtered.length}
+                  </span>
+                )}
+              </button>
+            )
+          })}
+        </nav>
+        {minPrice !== undefined && (
+          <p className='mt-6 px-3 pt-4 border-t border-on-surface/8 text-label-sm font-mono tabular-nums text-outline'>
+            {data!.length} events on sale · from {formatCurrency(minPrice)}
+          </p>
+        )}
       </aside>
 
       <main className='flex-1 flex flex-col gap-8 min-w-0'>
@@ -96,62 +82,59 @@ const ExploreList = () => {
           <EventsError />
         ) : (
           <>
-            {featured && (
-              <section className='relative rounded-2xl overflow-hidden border border-outline-variant/40 hero-glow bg-surface-container-low'>
-                <div className='relative w-full h-[360px] md:h-[400px]'>
-                  <div className={`absolute inset-0 bg-gradient-to-br ${getEventVisual(featured.id).gradient}`}></div>
-                  <div className='absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/70 to-transparent'></div>
-                  <div className='absolute inset-0 bg-gradient-to-r from-surface-container-lowest via-surface-container-lowest/60 to-transparent'></div>
-                  <div className='absolute inset-0 p-6 md:p-8 flex flex-col justify-end'>
-                    <div className='flex flex-wrap items-center gap-2 mb-3'>
-                      <span className='inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest/80 backdrop-blur-md border border-tertiary-container/50 text-tertiary text-label-sm'>
-                        <span className='w-2 h-2 rounded-full bg-tertiary-container live-pulse-dot'></span>
-                        {getEventVisual(featured.id).badge ?? 'Live Event'}
-                      </span>
-                      <span className='inline-flex items-center gap-1 px-3 py-1 rounded-full bg-surface-container-lowest/80 backdrop-blur-md border border-outline-variant/40 text-secondary text-label-sm'>
-                        <Icon name='sell' className='text-[16px] text-secondary' />
-                        {featured.ticketsLeft < 30 ? 'Selling Fast' : 'Tickets Available'}
-                      </span>
-                      <span className='px-2.5 py-1 rounded-full bg-surface-container-high/70 backdrop-blur-md text-on-surface-variant text-label-sm'>
-                        {getEventVisual(featured.id).venue}
-                      </span>
-                    </div>
-                    <h1 className='text-display-hero font-display text-on-surface max-w-2xl tracking-tight leading-none mb-3 drop-shadow-md'>
+            {featured && featuredVisual && (
+              /* The featured event as a stage: deep black hall, one warm light. */
+              <section className='relative rounded-2xl overflow-hidden border border-on-surface/8 bg-surface-container-lowest'>
+                <div className='relative w-full h-[300px] md:h-[340px]'>
+                  <div
+                    className='absolute inset-0'
+                    style={{
+                      background:
+                        'radial-gradient(55% 70% at 70% -10%, rgba(226,168,78,0.32), transparent 72%)'
+                    }}
+                  ></div>
+                  <div
+                    className='absolute inset-0'
+                    style={{
+                      background:
+                        'linear-gradient(to top, rgba(15,14,12,0.9) 0%, rgba(15,14,12,0.4) 45%, transparent 70%)'
+                    }}
+                  ></div>
+                  <div className='absolute inset-0 p-6 md:p-8 flex flex-col justify-end items-start'>
+                    <p className='text-label-sm font-mono tabular-nums text-on-surface-variant mb-3'>
+                      {featuredVisual.date} · {featuredVisual.venue}
+                      {featuredVisual.badge ? ` · ${featuredVisual.badge}` : ''}
+                    </p>
+                    <h1 className='text-display-hero font-display text-on-surface max-w-2xl mb-3'>
                       {featured.title}
                     </h1>
-                    <div className='flex flex-wrap items-center gap-y-2 gap-x-6 text-body-md text-on-surface-variant mb-6'>
-                      <div className='flex items-center gap-1.5'>
-                        <Icon name='calendar_month' className='text-[18px] text-primary' />
-                        <span className='text-on-surface font-semibold'>{getEventVisual(featured.id).date}</span>
-                      </div>
-                      <div className='flex items-center gap-1.5'>
-                        <Icon name='sell' className='text-[18px] text-primary' />
-                        <span className='text-on-surface font-semibold'>
-                          From {formatCurrency(featured.ticketPrice)}
-                        </span>
-                      </div>
-                    </div>
-                    <div className='flex flex-wrap items-center gap-4'>
-                      <Link
-                        href={`/events/${featured.id}`}
-                        className='px-6 py-3 rounded-full bg-primary-container text-on-primary-container text-label-lg font-bold neon-bloom-cta hover:bg-primary transition-all duration-150 flex items-center gap-2 active:scale-95'
-                      >
-                        <Icon name='confirmation_number' className='text-[20px]' />
-                        Book Tickets
-                      </Link>
-                    </div>
+                    <p className='text-body-md text-on-surface-variant mb-6'>
+                      From{' '}
+                      <span className='font-mono tabular-nums font-medium text-primary'>
+                        {formatCurrency(featured.ticketPrice)}
+                      </span>
+                      {featured.ticketsLeft < 30 && (
+                        <span className='text-error'> · {featured.ticketsLeft} tickets left</span>
+                      )}
+                    </p>
+                    <Link
+                      href={`/events/${featured.id}`}
+                      className='h-11 px-5 rounded-[10px] bg-on-surface text-surface-container-lowest text-label-lg inline-flex items-center hover:bg-white active:scale-[0.98] transition-[background-color,transform]'
+                    >
+                      Book tickets
+                    </Link>
                   </div>
                 </div>
               </section>
             )}
 
-            <section className='flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-outline-variant/30'>
+            <section className='flex items-center justify-between gap-4 pb-3 border-b border-on-surface/8'>
               <div className='flex items-center gap-3'>
-                <span className='text-headline-sm font-display text-on-surface'>Curated Events</span>
-                <span className='text-label-md px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant'>
-                  {filtered.length} {filtered.length === 1 ? 'Match' : 'Matches'}
-                </span>
-                {isRefetching && <Icon name='sync' className='text-[18px] text-secondary animate-spin' />}
+                <h2 className='text-headline-md font-display text-on-surface'>
+                  {activeCategory === ALL_EVENTS ? 'All events' : activeCategory}
+                </h2>
+                <span className='text-label-sm font-mono tabular-nums text-outline'>{filtered.length} events</span>
+                {isRefetching && <Icon name='sync' className='text-[16px] text-outline animate-spin' />}
               </div>
             </section>
 

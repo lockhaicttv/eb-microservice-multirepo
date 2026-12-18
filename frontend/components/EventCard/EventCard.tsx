@@ -8,51 +8,54 @@ import type { EventModel } from '@/types/api.types'
 
 const EventCard = ({ event }: { event: EventModel }) => {
   const visual = getEventVisual(event.id)
+  const lowStock = event.ticketsLeft < 50
 
   return (
     <Link href={`/events/${event.id}`} className='group block'>
-      <article className='bg-surface-container-low border border-outline-variant/30 rounded-xl overflow-hidden flex flex-col h-full hover:border-primary/50 transition-all duration-200'>
-        <div className='relative h-48 overflow-hidden bg-surface-container'>
-          <div className={`absolute inset-0 bg-gradient-to-br ${visual.gradient}`}></div>
-          <div className='absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/70 to-transparent'></div>
-          <div className='absolute top-3 left-3 flex gap-2'>
-            <span className='px-2.5 py-1 rounded-full text-label-sm bg-surface-container-lowest/80 backdrop-blur-md text-secondary border border-secondary/30'>
-              {visual.category}
-            </span>
-          </div>
-          <div className='absolute top-3 right-3 w-9 h-9 rounded-full bg-surface-container-lowest/70 backdrop-blur-md flex items-center justify-center text-on-surface'>
-            <Icon name={visual.icon} className='text-[20px]' />
-          </div>
-          <div className='absolute bottom-2.5 left-3 text-label-sm text-primary flex items-center gap-1 font-semibold'>
-            <Icon name='calendar_month' className='text-[16px]' />
-            <span>{visual.date}</span>
-          </div>
+      <article className='bg-surface-container-low border border-on-surface/8 rounded-xl overflow-hidden flex flex-col h-full hover:border-on-surface/20 transition-colors'>
+        {/* Poster: deep stage black, one soft light in the category's hue. */}
+        <div className='relative h-44 overflow-hidden bg-surface-container-lowest'>
+          <div
+            className='absolute inset-0'
+            style={{
+              background: `radial-gradient(90% 75% at 50% 0%, ${visual.tint}3d, transparent 70%)`
+            }}
+          ></div>
+          <Icon
+            name={visual.icon}
+            className='absolute inset-0 m-auto w-fit h-fit text-[44px]'
+            style={{ color: `${visual.tint}cc` }}
+          />
+          <span className='absolute top-3 left-4 text-label-sm text-on-surface/70'>{visual.category}</span>
+          <span className='absolute bottom-3 left-4 text-label-sm font-mono tabular-nums text-on-surface/70'>
+            {visual.date}
+          </span>
         </div>
         <div className='p-4 flex flex-col gap-3 flex-1'>
           <div>
-            <h3 className='text-headline-sm font-display text-on-surface group-hover:text-primary transition-colors line-clamp-2'>
-              {event.title}
-            </h3>
-            <p className='text-body-sm text-on-surface-variant mt-1 flex items-center gap-1'>
+            <h3 className='text-headline-sm font-display text-on-surface line-clamp-2'>{event.title}</h3>
+            <p className='text-body-sm text-on-surface-variant mt-1 flex items-center gap-2'>
               <Icon name='location_on' className='text-[16px] text-outline' />
               {visual.venue}
             </p>
           </div>
-          <div className='mt-auto flex items-center justify-between pt-3 border-t border-outline-variant/20'>
-            <div className='flex flex-col'>
-              <span className='text-label-sm text-outline'>Tickets from</span>
-              <span className='text-headline-md font-display font-bold text-on-surface'>
-                {formatCurrency(event.ticketPrice)}
-              </span>
-            </div>
-            <div className='flex flex-col items-end gap-1'>
-              {event.ticketsLeft < 50 && (
-                <span className='inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-error/15 text-error text-label-sm font-bold'>
-                  <span className='w-1.5 h-1.5 rounded-full bg-error live-pulse-dot'></span>
-                  Selling Fast
+          {/* Ticket stub: perforated edge above the price. */}
+          <div className='mt-auto relative -mx-4 px-4 pt-3'>
+            <div className='absolute top-0 left-3 right-3 border-t border-dashed border-outline-variant/60'></div>
+            <span className='absolute -left-1.5 -top-1.5 w-3 h-3 rounded-full bg-background'></span>
+            <span className='absolute -right-1.5 -top-1.5 w-3 h-3 rounded-full bg-background'></span>
+            <div className='flex items-end justify-between'>
+              <div className='flex flex-col gap-0.5'>
+                <span className='text-label-sm text-outline'>Tickets from</span>
+                <span className='text-[20px] leading-6 font-medium font-mono tabular-nums text-on-surface'>
+                  {formatCurrency(event.ticketPrice)}
                 </span>
-              )}
-              <span className='text-body-sm text-on-surface-variant'>{event.ticketsLeft} left</span>
+              </div>
+              <span
+                className={`text-label-sm font-mono tabular-nums ${lowStock ? 'text-error' : 'text-on-surface-variant'}`}
+              >
+                {event.ticketsLeft} left
+              </span>
             </div>
           </div>
         </div>

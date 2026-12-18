@@ -1,63 +1,69 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Design system tokens from the Stitch "Pulse Events" design system — Material 3 Dark (neon violet). */
+  /* Pulse Events — warm ink dark theme. World: a dark concert hall before doors
+     open; one warm stage light. Neutrals are a warm near-black ramp, the single
+     accent is stage amber. Token names follow the Material 3 roles the app
+     already uses, so every page inherits the retheme. */
   --font-display: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-  --color-background: #0f131c;
-  --color-on-background: #dfe2ee;
+  --color-background: #161513;
+  --color-on-background: #efe9de;
 
-  --color-surface: #0f131c;
-  --color-surface-dim: #0f131c;
-  --color-surface-bright: #353942;
-  --color-surface-container-lowest: #0a0e16;
-  --color-surface-container-low: #181c24;
-  --color-surface-container: #1c2028;
-  --color-surface-container-high: #262a33;
-  --color-surface-container-highest: #31353e;
-  --color-surface-variant: #31353e;
-  --color-on-surface: #dfe2ee;
-  --color-on-surface-variant: #cbc3d7;
-  --color-inverse-surface: #dfe2ee;
-  --color-inverse-on-surface: #2c3039;
+  --color-surface: #161513;
+  --color-surface-dim: #121110;
+  --color-surface-bright: #3a3733;
+  --color-surface-container-lowest: #0f0e0c;
+  --color-surface-container-low: #1c1a18;
+  --color-surface-container: #211f1c;
+  --color-surface-container-high: #262421;
+  --color-surface-container-highest: #302d29;
+  --color-surface-variant: #302d29;
+  --color-on-surface: #efe9de;
+  --color-on-surface-variant: #aaa398;
+  --color-inverse-surface: #efe9de;
+  --color-inverse-on-surface: #262421;
 
-  --color-primary: #d0bcff;
-  --color-on-primary: #3c0091;
-  --color-primary-container: #a078ff;
-  --color-on-primary-container: #340080;
-  --color-primary-fixed: #e9ddff;
-  --color-primary-fixed-dim: #d0bcff;
-  --color-on-primary-fixed: #23005c;
-  --color-on-primary-fixed-variant: #5516be;
-  --color-inverse-primary: #6d3bd7;
+  /* Stage amber — the one accent. Primary action, selection, one key figure. */
+  --color-primary: #e2a84e;
+  --color-on-primary: #271c04;
+  --color-primary-container: #4a3608;
+  --color-on-primary-container: #f2dca6;
+  --color-primary-fixed: #f2dca6;
+  --color-primary-fixed-dim: #e2a84e;
+  --color-on-primary-fixed: #271c04;
+  --color-on-primary-fixed-variant: #4a3608;
+  --color-inverse-primary: #8a6516;
 
-  --color-secondary: #4cd7f6;
-  --color-on-secondary: #003640;
-  --color-secondary-container: #03b5d3;
-  --color-on-secondary-container: #00424e;
-  --color-secondary-fixed: #acedff;
-  --color-secondary-fixed-dim: #4cd7f6;
-  --color-on-secondary-fixed: #001f26;
-  --color-on-secondary-fixed-variant: #004e5c;
+  /* Secondary is a quiet warm grey, not a second hue. */
+  --color-secondary: #c8c0b0;
+  --color-on-secondary: #322e24;
+  --color-secondary-container: #353127;
+  --color-on-secondary-container: #e8e1d1;
+  --color-secondary-fixed: #e8e1d1;
+  --color-secondary-fixed-dim: #c8c0b0;
+  --color-on-secondary-fixed: #221f17;
+  --color-on-secondary-fixed-variant: #4a4538;
 
-  --color-tertiary: #ffb2b7;
-  --color-on-tertiary: #67001b;
-  --color-tertiary-container: #ff516a;
-  --color-on-tertiary-container: #5b0017;
-  --color-tertiary-fixed: #ffdadb;
-  --color-tertiary-fixed-dim: #ffb2b7;
-  --color-on-tertiary-fixed: #40000d;
-  --color-on-tertiary-fixed-variant: #92002a;
+  /* Tertiary carries the "live / confirmed" meaning only. */
+  --color-tertiary: #4cc38a;
+  --color-on-tertiary: #0b2f1e;
+  --color-tertiary-container: #14452e;
+  --color-on-tertiary-container: #bfe8d2;
+  --color-tertiary-fixed: #bfe8d2;
+  --color-tertiary-fixed-dim: #4cc38a;
+  --color-on-tertiary-fixed: #062417;
+  --color-on-tertiary-fixed-variant: #14452e;
 
-  --color-error: #ffb4ab;
-  --color-on-error: #690005;
-  --color-error-container: #93000a;
-  --color-on-error-container: #ffdad6;
+  --color-error: #e58f85;
+  --color-on-error: #4a120c;
+  --color-error-container: #672018;
+  --color-on-error-container: #ffd9d3;
 
-  --color-outline: #958ea0;
-  --color-outline-variant: #494454;
-  --color-surface-tint: #d0bcff;
+  --color-outline: #8a847a;
+  --color-outline-variant: #4a463d;
+  --color-surface-tint: #e2a84e;
 
   --radius-lg: 0.5rem;
   --radius-xl: 0.75rem;
@@ -103,96 +109,46 @@ body {
     'opsz' 24;
 }
 
-/* Custom neon / glass treatment from the design system */
-.hero-glow {
-  box-shadow: 0 0 60px -15px rgba(139, 92, 246, 0.25);
-}
+/* Type scale — hierarchy from size and color, weights 400–600.
+   Defined as --text-* theme tokens so the text-headline-sm / text-body-md /
+   text-label-sm classes used across the app resolve as real utilities. */
+@theme {
+  --text-display-hero: 40px;
+  --text-display-hero--line-height: 44px;
+  --text-display-hero--font-weight: 500;
+  --text-display-hero--letter-spacing: -0.02em;
 
-.neon-bloom-cta {
-  box-shadow: 0px 8px 24px rgba(139, 92, 246, 0.4);
-}
+  --text-headline-lg: 28px;
+  --text-headline-lg--line-height: 34px;
+  --text-headline-lg--font-weight: 500;
+  --text-headline-lg--letter-spacing: -0.01em;
 
-.live-pulse-dot {
-  animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
+  --text-headline-md: 20px;
+  --text-headline-md--line-height: 26px;
+  --text-headline-md--font-weight: 500;
 
-@keyframes pulse-ring {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.4;
-    transform: scale(1.15);
-  }
-}
+  --text-headline-sm: 16px;
+  --text-headline-sm--line-height: 22px;
+  --text-headline-sm--font-weight: 500;
 
-/* Reusable text utilities to mirror the Stitch type scale */
-@utility display-hero {
-  font-family: var(--font-display);
-  font-size: 44px;
-  line-height: 52px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
 
-@utility headline-lg {
-  font-family: var(--font-display);
-  font-size: 32px;
-  line-height: 38px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
 
-@utility headline-md {
-  font-family: var(--font-display);
-  font-size: 22px;
-  line-height: 28px;
-  font-weight: 600;
-}
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
 
-@utility headline-sm {
-  font-family: var(--font-display);
-  font-size: 18px;
-  line-height: 24px;
-  font-weight: 600;
-}
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--font-weight: 500;
 
-@utility body-lg {
-  font-size: 16px;
-  line-height: 24px;
-  font-weight: 400;
-}
+  --text-label-md: 13px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--font-weight: 500;
 
-@utility body-md {
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 400;
-}
-
-@utility body-sm {
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 400;
-}
-
-@utility label-lg {
-  font-size: 14px;
-  line-height: 18px;
-  font-weight: 600;
-}
-
-@utility label-md {
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 600;
-}
-
-@utility label-sm {
-  font-size: 10px;
-  line-height: 12px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.01em;
 }

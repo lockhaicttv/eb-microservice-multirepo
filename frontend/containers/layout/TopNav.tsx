@@ -34,11 +34,11 @@ const NavLink = ({
       title={title}
       className={
         isActive
-          ? 'p-2 rounded-full text-primary bg-primary/10 transition-colors'
-          : 'p-2 rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors'
+          ? 'p-2 rounded-lg text-on-surface bg-surface-container-high transition-colors'
+          : 'p-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors'
       }
     >
-      <Icon name={icon} className='text-[22px]' />
+      <Icon name={icon} className='text-[20px]' />
     </Link>
   )
 }
@@ -47,7 +47,7 @@ const NAV_LINKS = [
   { label: 'Concerts', href: '/' },
   { label: 'Nightlife', href: '/' },
   { label: 'Festivals', href: '/' },
-  { label: 'Arts & Theater', href: '/' }
+  { label: 'Arts & theater', href: '/' }
 ]
 
 const TopNav = () => {
@@ -61,54 +61,50 @@ const TopNav = () => {
   }
 
   return (
-    <header className='bg-surface/80 backdrop-blur-md sticky top-0 z-50 border-b border-outline-variant/30 shadow-sm'>
+    <header className='bg-surface/90 backdrop-blur-md sticky top-0 z-50 border-b border-on-surface/8'>
       <div className='flex justify-between items-center w-full px-6 py-3 max-w-7xl mx-auto gap-4'>
         <div className='flex items-center gap-6 flex-1'>
-          <Link
-            href='/'
-            className='flex items-center gap-2 group text-headline-md font-display font-bold tracking-tight'
-          >
-            <div className='w-9 h-9 rounded-lg bg-surface-container-high border border-outline-variant/40 flex items-center justify-center text-primary group-hover:scale-105 transition-transform duration-150'>
-              <Icon name='graphic_eq' className='text-primary' />
-            </div>
-            <span className='tracking-tight text-on-surface'>Pulse Events</span>
+          <Link href='/' className='flex items-center gap-2'>
+            <Icon name='graphic_eq' className='text-[20px] text-primary' />
+            <span className='font-display text-[17px] font-semibold tracking-tight text-on-surface'>
+              Pulse Events
+            </span>
           </Link>
           <div className='relative w-full max-w-md hidden md:block'>
-            <div className='absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-outline'>
-              <Icon name='search' className='text-[20px]' />
+            <div className='absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-outline'>
+              <Icon name='search' className='text-[18px]' />
             </div>
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && submitSearch(search)}
-              className='w-full pl-10 pr-4 py-2 bg-surface-container text-on-surface placeholder:text-outline text-body-sm rounded-full border border-outline-variant/50 focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none transition-all'
-              placeholder='Search artists, events, venues...'
+              className='w-full h-9 pl-9 pr-4 bg-surface-container text-on-surface placeholder:text-outline text-body-sm rounded-lg border border-on-surface/8 focus:border-primary/50 focus:outline-none transition-colors'
+              placeholder='Search events'
             />
           </div>
         </div>
-        <nav className='hidden lg:flex items-center space-x-6 text-label-lg'>
+        <nav className='hidden lg:flex items-center gap-6 text-body-md'>
           {NAV_LINKS.map((link) => (
             <Link
               key={link.label}
               href={link.href}
               className={
                 pathname === link.href
-                  ? 'text-primary font-bold border-b-2 border-primary pb-1 transition-colors duration-150'
-                  : 'text-on-surface-variant font-medium hover:text-primary transition-colors duration-150'
+                  ? 'text-on-surface font-medium transition-colors'
+                  : 'text-on-surface-variant hover:text-on-surface transition-colors'
               }
             >
               {link.label}
             </Link>
           ))}
         </nav>
-        <div className='flex items-center gap-3'>
+        <div className='flex items-center gap-1'>
           <Link
             href='/notifications'
-            className='relative p-2 rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors'
+            className='p-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors'
             title='Notifications'
           >
-            <Icon name='notifications' className='text-[22px]' />
-            <span className='absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-tertiary-container ring-2 ring-surface'></span>
+            <Icon name='notifications' className='text-[20px]' />
           </Link>
           <NavLink href='/my-events' icon='verified_user' title='My events'>
             {canManageEvents ? 'My events' : null}
@@ -118,12 +114,12 @@ const TopNav = () => {
           </NavLink>
           <Link
             href='/profile'
-            className='flex items-center gap-2 pl-2 pr-1 py-1 rounded-full bg-surface-container border border-outline-variant/40 hover:border-primary transition-all'
+            className='ml-2 flex items-center gap-2 h-9 pl-3 pr-1.5 rounded-lg border border-on-surface/8 hover:bg-surface-container transition-colors'
           >
-            <span className='text-label-md text-on-surface hidden sm:inline pl-1'>Profile</span>
-            <div className='w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-label-sm ring-1 ring-primary/40'>
-              <Icon name='person' className='text-[16px]' />
-            </div>
+            <span className='text-label-md text-on-surface hidden sm:inline'>Profile</span>
+            <span className='w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center'>
+              <Icon name='person' className='text-[16px] text-on-surface-variant' />
+            </span>
           </Link>
         </div>
       </div>

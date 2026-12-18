@@ -6,8 +6,8 @@ import Icon from '@/components/Icon'
 
 const LoadingState = () => (
   <div className='flex flex-col items-center justify-center gap-4 py-24 text-on-surface-variant'>
-    <div className='w-12 h-12 rounded-full border-2 border-outline-variant border-t-primary animate-spin'></div>
-    <span className='text-label-lg'>Loading Pulse Events…</span>
+    <div className='w-10 h-10 rounded-full border-2 border-outline-variant border-t-primary animate-spin'></div>
+    <span className='text-body-md'>Loading events…</span>
   </div>
 )
 
